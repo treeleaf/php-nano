@@ -74,6 +74,11 @@ typedef struct {
 } php_nano_socket_object;
 #endif
 
+/* Removed in PHP 8.6 */
+#ifndef XtOffsetOf
+#define XtOffsetOf(s, m) offsetof(s, m)
+#endif
+
 #if ZEND_MODULE_API_NO > 20060613
 
 #define PHP_NANO_ERROR_HANDLING_INIT() zend_error_handling error_handling;
